@@ -97,8 +97,7 @@ h3 {
 .top {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 0.25rem 2rem;
   padding: 1.25rem 0;
 }
@@ -116,6 +115,35 @@ nav a {
 
 nav {
   align-items: center;
+}
+
+.top strong {
+  margin-right: auto;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.tools nav {
+  gap: 1rem;
+}
+
+.tools a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tools [aria-current] {
+  font-weight: 700;
+  text-decoration: underline 2px var(--red);
+}
+
+.tools img {
+  border-radius: 2px;
 }
 
 .theme {
@@ -160,6 +188,8 @@ nav {
 }
 
 .links {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
   font-weight: 650;
 }
 
@@ -413,6 +443,19 @@ svg text {
 }
 
 @media (max-width: 40rem) {
+  .top {
+    column-gap: 1rem;
+  }
+
+  .tools {
+    order: -1;
+    gap: 1rem;
+  }
+
+  .top strong {
+    order: -2;
+  }
+
   .ledger li {
     grid-template-columns: 1fr;
   }

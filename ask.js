@@ -1,13 +1,45 @@
 // Answers questions without a server: it matches words and replies with text that is already on the page.
-// Only what the page does not say, mostly the skills from the CV, is written here.
-const SKILLS = {
-  Frontend: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'Nuxt', 'Quasar', 'Tailwind CSS', 'Vuetify', 'Bootstrap'],
-  Backend: ['Ruby on Rails', 'Node.js', 'Express.js', 'Feathers', 'PHP', 'Laravel', 'Python', 'Django', 'Flask', 'GraphQL'],
-  Architecture: ['Kafka', 'Domain-Driven Design', 'Distributed Systems'],
-  Data: ['PostgreSQL', 'MySQL', 'Redis', 'MongoDB'],
-  Operations: ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Nginx', 'Linux'],
-  Testing: ['RSpec', 'Jest', 'Vitest', 'Playwright'],
-};
+// Only what the page does not say, mostly the skills from the CV, is written here, in the language of the page.
+const TEXT = {
+  en: {
+    help: [
+      'Ask in your own words, or type a command:',
+      'about, projects, career, skills, education, contact, clear',
+      'You can also name a project, a company or a technology.',
+    ],
+    areas: ['Frontend', 'Backend', 'Architecture', 'Data', 'Operations', 'Testing'],
+    ai: 'I use Claude Code and GitHub Copilot as assistants in my daily work.',
+    place: 'I live in Lisbon, Portugal.',
+    more: 'Name one to read more.',
+    known: (skill) => `Yes, ${skill} is on my CV.`,
+    places: (names) => ` On this page: ${names}.`,
+    unknown: 'I have no answer for that here. Type help to see what you can ask, or send me an email.',
+  },
+  pt: {
+    help: [
+      'Pergunta por palavras tuas ou escreve um comando:',
+      'sobre, projetos, percurso, competências, formação, contacto, limpar',
+      'Também podes escrever o nome de um projeto, de uma empresa ou de uma tecnologia.',
+    ],
+    areas: ['Frontend', 'Backend', 'Arquitetura', 'Dados', 'Operações', 'Testes'],
+    ai: 'Uso o Claude Code e o GitHub Copilot como assistentes no trabalho do dia a dia.',
+    place: 'Vivo em Lisboa, Portugal.',
+    more: 'Escreve o nome de um para saberes mais.',
+    known: (skill) => `Sim, ${skill} está no meu CV.`,
+    places: (names) => ` Nesta página: ${names}.`,
+    unknown: 'Não tenho resposta para isso aqui. Escreve ajuda para veres o que podes perguntar, ou envia-me um email.',
+  },
+}[document.documentElement.lang.slice(0, 2)];
+
+// In the order of TEXT.areas.
+const SKILLS = [
+  ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'Nuxt', 'Quasar', 'Tailwind CSS', 'Vuetify', 'Bootstrap'],
+  ['Ruby on Rails', 'Node.js', 'Express.js', 'Feathers', 'PHP', 'Laravel', 'Python', 'Django', 'Flask', 'GraphQL'],
+  ['Kafka', 'Domain-Driven Design', 'Distributed Systems'],
+  ['PostgreSQL', 'MySQL', 'Redis', 'MongoDB'],
+  ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Nginx', 'Linux'],
+  ['RSpec', 'Jest', 'Vitest', 'Playwright'],
+];
 
 const ALIASES = {
   rails: 'ruby on rails',
@@ -44,32 +76,29 @@ const entry = (element) => ({
 });
 const also = document.querySelector('.also');
 const projects = [...document.querySelectorAll('#projects article'), also].map(entry);
-projects.at(-1).lines = [clean(also).replace(/^Also: /, '')];
+projects.at(-1).lines = [clean(also).replace(/^[^:]+: /, '')];
 const jobs = [...document.querySelectorAll('.ledger li')].map(entry);
 const school = jobs.at(-1);
-const contactLinks = [...document.querySelectorAll('.hero .links a')];
+const [contact, spoken] = document.querySelectorAll('#contact p');
+const [email, linkedin] = contact.querySelectorAll('a');
+const [github, , cv] = document.querySelectorAll('.hero .links a');
 
 const detail = ({ lines, links }) => [...lines, ...links];
-const help = () => [
-  'Ask in your own words, or type a command:',
-  'about, projects, career, skills, education, contact, clear',
-  'You can also name a project, a company or a technology.',
-];
-const skills = () => Object.entries(SKILLS).map(([area, names]) => `${area}: ${names.join(', ')}`);
+const skills = () => SKILLS.map((names, area) => `${TEXT.areas[area]}: ${names.join(', ')}`);
 
-// The first match wins, so the more specific topics come first. Some words are in Portuguese.
+// The first match wins, so the more specific topics come first. Both pages understand both languages.
 const TOPICS = [
-  [/\b(help|ajuda|commands?)\b/, help],
-  [/\b(speak|spoken|english|portuguese|fala|falas|idiomas?|ingles)\b/, () => ['Portuguese is my native language, and I work in English.']],
-  [/\b(ai|ia|llm|copilot|claude)\b/, () => ['I use Claude Code and GitHub Copilot as assistants in my daily work.']],
+  [/\b(help|ajuda|commands?|comandos?)\b/, () => TEXT.help],
+  [/\b(speak|spoken|english|portuguese|fala|falas|idiomas?|ingles|portugues)\b/, () => [clean(spoken)]],
+  [/\b(ai|ia|llm|copilot|claude)\b/, () => [TEXT.ai]],
   [/\b(education|study|studied|degree|university|school|msc|estudaste|estudou|curso|universidade|formacao)\b/, () => detail(school)],
-  [/\b(skills?|stack|tech|technolog\w+|tools|programming|tecnologias?|linguagens)\b/, skills],
-  [/\b(projects?|portfolio|built|build|projetos?)\b/, () => [...projects.map(({ name, lines }) => (lines[1] ? `${name}: ${lines[1]}` : lines[0])), 'Name one to read more.']],
-  [/\b(contact|email|mail|linkedin|github|cv|resume|hire|hiring|available|salary|contacto|contactar|curriculo|contratar)\b/, () => ['LinkedIn is the best way to reach me.', ...contactLinks]],
-  [/\b(where|onde)\b.*\b(live|based|located|from|vive|vives|mora|moras)\b|\b(location|lisbon|lisboa)\b/, () => ['I live in Lisbon, Portugal.']],
+  [/\b(skills?|stack|tech|technolog\w+|tools|programming|tecnologias?|competencias?|linguagens)\b/, skills],
+  [/\b(projects?|portfolio|built|build|projetos?)\b/, () => [...projects.map(({ name, lines }) => (lines[1] ? `${name}: ${lines[1]}` : lines[0])), TEXT.more]],
+  [/\b(contact|email|mail|linkedin|github|cv|resume|hire|hiring|available|salary|contacto|contactar|curriculo|contratar|disponivel|salario)\b/, () => [clean(contact), email, linkedin, github, cv]],
+  [/\b(where|onde)\b.*\b(live|based|located|from|vive|vives|mora|moras|es)\b|\b(location|lisbon|lisboa)\b/, () => [TEXT.place]],
   [/\b(career|experience|jobs|history|years|companies|carreira|experiencia|percurso|anos)\b/, () => jobs.map(({ lines: [when, name, role] }) => `${when}: ${name}. ${role}.`)],
   [/\b(job|work|working|company|role|trabalho|trabalha|trabalhas|empresa)\b/, () => detail(jobs[0])],
-  [/\b(about|who|yourself|quem|what do you do|o que fazes|hi|hello|hey|ola)\b/, () => [clean(document.querySelector('.hero p'))]],
+  [/\b(about|who|yourself|sobre|quem|what do you do|o que fazes|hi|hello|hey|ola)\b/, () => [clean(document.querySelector('.hero p'))]],
 ];
 
 const answer = (question) => {
@@ -78,16 +107,16 @@ const answer = (question) => {
   const named = [...projects, ...jobs].filter(({ name }) => mentions(asked, name));
   if (named.length) return named.flatMap(detail);
 
-  const known = Object.values(SKILLS).flat().filter((skill) => mentions(asked, skill));
+  const known = SKILLS.flat().filter((skill) => mentions(asked, skill));
   if (known.length) {
     return known.map((skill) => {
       const places = [...projects, ...jobs].filter(({ text }) => mentions(text, skill)).map(({ name }) => name);
-      return `Yes, ${skill} is on my CV.${places.length ? ` On this page: ${places.join(', ')}.` : ''}`;
+      return TEXT.known(skill) + (places.length ? TEXT.places(places.join(', ')) : '');
     });
   }
 
   const topic = TOPICS.find(([pattern]) => pattern.test(asked));
-  return topic ? topic[1]() : ['I have no answer for that here. Type help to see what you can ask, or ask me on LinkedIn.', contactLinks[1]];
+  return topic ? topic[1]() : [TEXT.unknown, email];
 };
 
 const section = document.querySelector('#ask');
@@ -148,7 +177,7 @@ const ask = (question) => {
   finishTyping();
   history.push(question);
   position = history.length;
-  if (words(question).join(' ') === 'clear') return log.replaceChildren();
+  if (['clear', 'limpar'].includes(words(question).join(' '))) return log.replaceChildren();
 
   const asked = line(question, 'asked');
   const lines = answer(question).map((content) => line(content));
