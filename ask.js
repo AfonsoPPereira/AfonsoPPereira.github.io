@@ -104,14 +104,57 @@ const line = (content, className = '') => {
   return p
 }
 
+// Letters appear one by one, but the whole answer is in the page from the start: screen readers get it once and
+// the lines do not move. Without highlight support, or with reduced motion, the answer appears at once.
+const LETTERS_PER_SECOND = 200
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const untyped = globalThis.Highlight && CSS.highlights ? new Highlight() : null
+if (untyped) CSS.highlights.set('untyped', untyped)
+let frame = 0
+
+const finishTyping = () => {
+  cancelAnimationFrame(frame)
+  untyped?.clear()
+  log.querySelectorAll('.waiting').forEach((p) => p.classList.remove('waiting'))
+}
+
+const type = (lines) => {
+  if (!untyped || reducedMotion.matches) return
+  const start = performance.now()
+  lines.forEach((p) => p.classList.add('waiting'))
+
+  const draw = (now) => {
+    let letters = Math.floor((Math.max(now - start, 0) / 1000) * LETTERS_PER_SECOND)
+    untyped.clear()
+    for (const p of lines) {
+      p.classList.remove('waiting')
+      const { length } = p.textContent
+      if (letters < length) {
+        const text = p.firstChild.firstChild ?? p.firstChild // The text can be inside a link.
+        const rest = new Range()
+        rest.setStart(text, letters)
+        rest.setEnd(text, length)
+        untyped.add(rest)
+        frame = requestAnimationFrame(draw)
+        return
+      }
+      letters -= length
+    }
+  }
+  frame = requestAnimationFrame(draw)
+}
+
 const ask = (question) => {
+  finishTyping()
   history.push(question)
   position = history.length
   if (words(question).join(' ') === 'clear') return log.replaceChildren()
 
   const asked = line(question, 'asked')
-  log.append(asked, ...answer(question).map((content) => line(content)))
+  const lines = answer(question).map((content) => line(content))
+  log.append(asked, ...lines)
   log.scrollTop = asked.offsetTop // Long answers are read from their start.
+  type(lines)
 }
 
 form.addEventListener('submit', (event) => {
