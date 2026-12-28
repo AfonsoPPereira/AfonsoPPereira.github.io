@@ -17,6 +17,7 @@
     <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
+    <script src="ask.js" type="module"></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -43,6 +44,23 @@
           <a href="https://github.com/AfonsoPPereira">GitHub</a>
           <a href="https://www.linkedin.com/in/joao-afonso-pina-pereira/">LinkedIn</a>
           <a href="cv.pdf">CV (PDF)</a>
+        </p>
+      </section>
+
+      <section id="ask" hidden>
+        <h2>Ask about me</h2>
+        <p class="intro">Answers come from this page and my CV, not from an AI.</p>
+        <div class="terminal">
+          <div class="log" role="log" aria-label="Answers" tabindex="0"><p>Ask a question, or type help.</p></div>
+          <form>
+            <label for="question">afonso ~ %</label>
+            <input id="question" type="text" aria-label="Your question" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+          </form>
+        </div>
+        <p class="try">
+          <button type="button">What do you do?</button>
+          <button type="button">Do you know Kafka?</button>
+          <button type="button">What is Payment Trail?</button>
         </p>
       </section>
 
