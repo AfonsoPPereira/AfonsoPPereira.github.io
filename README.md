@@ -4,6 +4,8 @@ My personal site: projects and career. One HTML page, one stylesheet and two sma
 
 To see it locally, run `python3 -m http.server 4173` and open http://localhost:4173.
 
+To check the scripts, run `npm install` once and then `npm run lint`. The site itself has no dependencies.
+
 The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](assets/archivo-LICENSE.txt).
 
 `cv.pdf` is the public copy of my CV, without my phone number. Replace the file to update it: the link stays the same.
