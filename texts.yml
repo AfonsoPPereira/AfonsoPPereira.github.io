@@ -18,7 +18,7 @@ page:
 hero:
   title:
     en: Software that still adds up when something fails.
-    pt: Software que acrescenta valor quando algo falha.
+    pt: Software que acrescenta valor mesmo quando algo falha.
   intro:
     en: I’m a senior full-stack engineer in Lisbon. I work on fintech platforms at iCapital, mostly with Ruby on Rails, React, TypeScript and Kafka.
     pt: Trabalho como engenheiro full-stack sénior em Lisboa. Desenvolvo plataformas fintech na iCapital, sobretudo com Ruby on Rails, React, TypeScript, Postgres e Kafka.
