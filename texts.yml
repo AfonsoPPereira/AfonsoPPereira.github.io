@@ -1,0 +1,240 @@
+# The texts that change with the language. page.html uses them by name: {{hero.title}}.
+# The terminal's own sentences are in public/ask.js.
+
+page:
+  lang:
+    en: en
+    pt: pt-PT
+  path:
+    en: /
+    pt: /pt/
+  title:
+    en: Afonso Pereira, senior software engineer in Lisbon
+    pt: Afonso Pereira, senior software engineer em Lisboa
+  description:
+    en: Full-stack engineer working on fintech platforms with Ruby on Rails, React, TypeScript and Kafka. Projects and career.
+    pt: Desenvolvimento full-stack de plataformas fintech com Ruby on Rails, React, TypeScript e Kafka. Projetos e percurso.
+
+hero:
+  title:
+    en: Software that still adds up when something fails.
+    pt: Software que continua a bater certo quando algo falha.
+  intro:
+    en: I’m a senior full-stack engineer in Lisbon. I work on fintech platforms at iCapital, mostly with Ruby on Rails, React, TypeScript and Kafka.
+    pt: Trabalho como senior full-stack engineer em Lisboa. Desenvolvo plataformas fintech na iCapital, sobretudo com Ruby on Rails, React, TypeScript e Kafka.
+  cv:
+    en: CV (PDF)
+    pt: CV (PDF, em inglês)
+
+nav:
+  skip:
+    en: Skip to projects
+    pt: Saltar para os projetos
+  label:
+    en: Sections
+    pt: Secções
+  language:
+    en: Language
+    pt: Língua
+  theme:
+    en: Dark theme
+    pt: Tema escuro
+
+sections:
+  projects:
+    en: Projects
+    pt: Projetos
+  career:
+    en: Career
+    pt: Percurso
+  contact:
+    en: Contact
+    pt: Contacto
+
+ask:
+  title:
+    en: Ask about me
+    pt: Pergunta-me
+  intro:
+    en: Answers come from this page and my CV, not from an AI.
+    pt: As respostas vêm desta página e do meu CV, não de uma IA.
+  answers:
+    en: Answers
+    pt: Respostas
+  start:
+    en: Ask a question, or type help.
+    pt: Faz uma pergunta ou escreve ajuda.
+  question:
+    en: Your question
+    pt: A tua pergunta
+  try:
+    work:
+      en: What do you do?
+      pt: O que fazes?
+    kafka:
+      en: Do you know Kafka?
+      pt: Trabalhas com Kafka?
+    payment_trail:
+      en: What is Payment Trail?
+      pt: O que é o Payment Trail?
+
+projects:
+  intro:
+    en: Built in my own time. Each one starts from something that goes wrong.
+    pt: Feitos no meu tempo livre. Cada um parte de algo que corre mal.
+  payment_trail:
+    question:
+      en: What if a service dies halfway through a payment?
+      pt: E se um serviço for abaixo a meio de um pagamento?
+    what:
+      en: "Two services that talk through Kafka: one accepts payments, the other keeps a double-entry ledger. Messages can repeat, but each payment is booked once."
+      pt: "Dois serviços que comunicam por Kafka: um aceita pagamentos, o outro mantém um livro-razão de partidas dobradas. As mensagens podem repetir-se, mas cada pagamento é registado uma só vez."
+    how:
+      en: A test in CI kills the services, Kafka and the database during 1,000 payments, then compares both databases payment by payment.
+      pt: Um teste no CI desliga à força os serviços, o Kafka e a base de dados durante 1000 pagamentos e depois compara as duas bases de dados, pagamento a pagamento.
+    link:
+      en: Payment Trail on GitHub
+      pt: Payment Trail no GitHub
+    chart:
+      en: "Trail of a payment: saved at 0, published at 92, decided at 132 and finished at 219 milliseconds."
+      pt: "Percurso de um pagamento: guardado aos 0, publicado aos 92, decidido aos 132 e concluído aos 219 milissegundos."
+    saved:
+      en: Saved
+      pt: Guardado
+    published:
+      en: Published
+      pt: Publicado
+    decided:
+      en: Decided
+      pt: Decidido
+    finished:
+      en: Finished
+      pt: Concluído
+    caption:
+      en: One payment, measured on my computer
+      pt: Um pagamento, medido no meu computador
+  split_offline:
+    question:
+      en: What if two people edit the same expense without signal?
+      pt: E se duas pessoas editarem a mesma despesa sem rede?
+    what:
+      en: Shared expenses for trips and homes. Changes are saved on the phone first and synced later, and sending one twice changes nothing.
+      pt: Despesas partilhadas para viagens e casas. As alterações ficam primeiro no telemóvel e são sincronizadas depois. Enviar a mesma duas vezes não muda nada.
+    how:
+      en: Edits to different fields merge. For the same field, the second person sees both versions and chooses, because money should not be settled by whoever saved last.
+      pt: Alterações a campos diferentes juntam-se. No mesmo campo, a segunda pessoa vê as duas versões e escolhe, porque em contas de dinheiro não deve ganhar quem guardou por último.
+    demo:
+      en: Try the demo
+      pt: Experimentar a demo
+    link:
+      en: Split Offline on GitHub
+      pt: Split Offline no GitHub
+    wake:
+      en: The demo can take a minute to wake up.
+      pt: A demo pode demorar um minuto a arrancar.
+    chart:
+      en: Two phones change data while offline. When they reconnect, both lines join into one.
+      pt: Dois telemóveis alteram dados sem rede. Quando voltam a ligar-se, as duas linhas juntam-se numa só.
+    ana:
+      en: Ana, offline
+      pt: Ana, sem rede
+    rui:
+      en: Rui, offline
+      pt: Rui, sem rede
+    balance:
+      en: Same balance
+      pt: Mesmo saldo
+    caption:
+      en: Two phones, one result
+      pt: Dois telemóveis, um resultado
+  invest_watch:
+    question:
+      en: What if the forecast is wrong?
+      pt: E se a previsão estiver errada?
+    what:
+      en: Ranks stocks and ETFs by expected gain over three months, and never shows a gain without its risk and its likely range.
+      pt: Ordena ações e ETFs pelo ganho esperado a três meses e nunca mostra um ganho sem o risco e o intervalo provável.
+    how:
+      en: "The model is replayed over past prices on every update: 81% of the results fell inside the 80% range. The repository also says why that number is optimistic."
+      pt: "A cada atualização, o modelo é testado com preços passados: 81% dos resultados ficaram dentro do intervalo de 80%. O repositório também explica porque é que esse número é otimista."
+    link:
+      en: Invest Watch on GitHub
+      pt: Invest Watch no GitHub
+    chart:
+      en: Three example forecasts. The one with the highest expected gain also has the widest range.
+      pt: Três previsões de exemplo. A que tem o maior ganho esperado também tem o intervalo mais largo.
+    low:
+      en: Low risk
+      pt: Risco baixo
+    medium:
+      en: Medium
+      pt: Médio
+    high:
+      en: High risk
+      pt: Risco alto
+    none:
+      en: No gain
+      pt: Sem ganho
+    caption:
+      en: Invented values, to show the idea
+      pt: Valores inventados, para mostrar a ideia
+  also:
+    before:
+      en: "Also:"
+      pt: "Também:"
+    after:
+      en: ", which tells households in Portugal when it is worth switching electricity supplier."
+      pt: ", que diz às famílias em Portugal quando compensa mudar de fornecedor de eletricidade."
+
+career:
+  icapital:
+    when:
+      en: 2023 to now
+      pt: 2023 até hoje
+    role:
+      en: Senior software engineer, Assistant Vice President since 2024
+      pt: Senior software engineer, Assistant Vice President desde 2024
+    what:
+      en: Core fintech applications in Ruby on Rails, React and TypeScript. I help move a monolith to domain services that communicate through Kafka, and mentor engineers who join the team.
+      pt: Aplicações fintech centrais em Ruby on Rails, React e TypeScript. Ajudo a migrar um monólito para serviços de domínio que comunicam por Kafka e oriento quem entra na equipa de engenharia.
+  adene:
+    when:
+      en: 2019 to 2022
+      pt: 2019 a 2022
+    name:
+      en: ADENE, the Portuguese energy agency
+      pt: ADENE, Agência para a Energia
+    what:
+      en: Barómetro Eco.AP, which tracks how the public sector uses resources, and Cinergia Físico, an interactive kiosk for Ciência Viva, from the interface to the Linux server.
+      pt: Barómetro Eco.AP, que acompanha o consumo de recursos no setor público, e Cinergia Físico, um quiosque interativo para a Ciência Viva, da interface ao servidor Linux.
+  edp:
+    role:
+      en: Data analysis and QA trainee
+      pt: Estágio em análise de dados e QA
+    what:
+      en: Automated data checks and test reports with Python and Excel, which cut reporting time by half.
+      pt: Validação de dados e relatórios de testes automatizados com Python e Excel, o que reduziu para metade o tempo gasto em relatórios.
+  tecnico:
+    when:
+      en: 2013 to 2019
+      pt: 2013 a 2019
+    name:
+      en: Instituto Superior Técnico, Lisbon
+      pt: Instituto Superior Técnico, Lisboa
+    role:
+      en: MSc in Electrotechnical and Computer Engineering
+      pt: Mestrado em Engenharia Eletrotécnica e de Computadores
+    what:
+      en: Major in Computers.
+      pt: Especialização em Computadores.
+
+contact:
+  email:
+    en: Write to me at
+    pt: Escreve-me para
+  linkedin:
+    en: or on
+    pt: ou no
+  languages:
+    en: I speak Portuguese and English.
+    pt: Falo português e inglês.

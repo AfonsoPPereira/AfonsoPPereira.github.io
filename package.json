@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && python3 -m http.server 4173 --directory dist",
     "lint": "eslint ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.1"
+    "globals": "^17.15.1",
+    "yaml": "^2.9.1"
   }
 }
