@@ -1,0 +1,277 @@
+@font-face {
+  font-family: Archivo;
+  src: url(assets/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#eef4f1, #0d1f1b);
+  --panel: light-dark(#ffffff, #142b25);
+  --ink: light-dark(#123c33, #e3f0eb);
+  --soft: light-dark(#48645c, #a3bdb4);
+  --rule: light-dark(#b9d0c7, #2f4c44);
+  --red: light-dark(#b8371b, #ff947b);
+  font: 1.0625rem/1.6 Archivo, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem) 5rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--panel);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 18ch;
+  font-size: clamp(2.6rem, 9vw, 5.75rem);
+  font-weight: 750;
+  font-stretch: 78%;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  font-stretch: 82%;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 1.25rem 0;
+}
+
+nav,
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.hero {
+  padding: clamp(3rem, 10vw, 7rem) 0 clamp(4rem, 10vw, 7rem);
+}
+
+.hero p {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+}
+
+.links {
+  font-weight: 650;
+}
+
+section + section {
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+#projects {
+  padding-top: 0;
+}
+
+.intro {
+  margin-top: 0.5rem;
+  color: var(--soft);
+}
+
+article {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+article p {
+  margin-top: 0.9rem;
+}
+
+.question {
+  color: var(--red);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.stack,
+.role,
+figcaption {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+article a {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-weight: 650;
+}
+
+figure {
+  padding: 1.25rem;
+  background: var(--panel);
+  border-radius: 0.5rem;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+}
+
+.line,
+.axis,
+.range {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.away {
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.axis {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+
+.range {
+  stroke: var(--rule);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.node {
+  fill: var(--ink);
+}
+
+.mark {
+  fill: var(--red);
+}
+
+svg text {
+  font-size: 15px;
+  fill: var(--soft);
+}
+
+.value text {
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.also {
+  max-width: 44rem;
+  margin-top: 1.75rem;
+}
+
+.ledger {
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger .when {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger div {
+  max-width: 40rem;
+}
+
+.ledger .role {
+  margin: 0.25rem 0 0.6rem;
+}
+
+#contact p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 40rem) {
+  .ledger li {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
