@@ -197,6 +197,14 @@ section + section {
   margin-top: 0.35rem;
 }
 
+.log .waiting {
+  opacity: 0;
+}
+
+::highlight(untyped) {
+  color: transparent;
+}
+
 .log .asked {
   color: var(--red);
 }
