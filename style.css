@@ -171,6 +171,96 @@ section + section {
   padding-top: 0;
 }
 
+#ask {
+  padding: 0 0 clamp(4rem, 9vw, 6.5rem);
+}
+
+/* Dark in both themes. */
+.terminal {
+  color-scheme: dark;
+  margin-top: 1.5rem;
+  font: 1rem/1.55 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: var(--panel);
+  border-radius: 0.5rem;
+}
+
+.log {
+  position: relative;
+  height: 17rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.log p + p {
+  margin-top: 0.35rem;
+}
+
+.log .asked {
+  color: var(--red);
+}
+
+.log .asked:not(:first-child) {
+  margin-top: 1.25rem;
+}
+
+.log .asked::before {
+  content: '% ' / '';
+}
+
+.terminal form {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.terminal label {
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  caret-color: var(--red);
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.terminal:has(input:focus-visible) {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.try button {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.try button:hover {
+  color: var(--red);
+  border-color: currentColor;
+}
+
 .intro {
   margin-top: 0.5rem;
   color: var(--soft);
