@@ -10,7 +10,7 @@ page:
     pt: /pt/
   title:
     en: Afonso Pereira, senior software engineer in Lisbon
-    pt: Afonso Pereira, senior software engineer em Lisboa
+    pt: Afonso Pereira, engenheiro de software sénior em Lisboa
   description:
     en: Full-stack engineer working on fintech platforms with Ruby on Rails, React, TypeScript and Kafka. Projects and career.
     pt: Desenvolvimento full-stack de plataformas fintech com Ruby on Rails, React, TypeScript e Kafka. Projetos e percurso.
@@ -18,10 +18,10 @@ page:
 hero:
   title:
     en: Software that still adds up when something fails.
-    pt: Software que continua a bater certo quando algo falha.
+    pt: Software que acrescenta valor quando algo falha.
   intro:
     en: I’m a senior full-stack engineer in Lisbon. I work on fintech platforms at iCapital, mostly with Ruby on Rails, React, TypeScript and Kafka.
-    pt: Trabalho como senior full-stack engineer em Lisboa. Desenvolvo plataformas fintech na iCapital, sobretudo com Ruby on Rails, React, TypeScript e Kafka.
+    pt: Trabalho como engenheiro full-stack sénior em Lisboa. Desenvolvo plataformas fintech na iCapital, sobretudo com Ruby on Rails, React, TypeScript, Postgres e Kafka.
   cv:
     en: CV (PDF)
     pt: CV (PDF, em inglês)
@@ -193,7 +193,7 @@ career:
       pt: 2023 até hoje
     role:
       en: Senior software engineer, Assistant Vice President since 2024
-      pt: Senior software engineer, Assistant Vice President desde 2024
+      pt: Engenheiro de software sénior, Assistant Vice President desde 2024
     what:
       en: Core fintech applications in Ruby on Rails, React and TypeScript. I help move a monolith to domain services that communicate through Kafka, and mentor engineers who join the team.
       pt: Aplicações fintech centrais em Ruby on Rails, React e TypeScript. Ajudo a migrar um monólito para serviços de domínio que comunicam por Kafka e oriento quem entra na equipa de engenharia.
