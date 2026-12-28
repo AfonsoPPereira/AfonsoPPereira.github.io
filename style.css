@@ -20,6 +20,14 @@
   scroll-behavior: smooth;
 }
 
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -104,6 +112,41 @@ nav,
 nav a {
   text-decoration: none;
   padding: 0.25rem 0;
+}
+
+nav {
+  align-items: center;
+}
+
+.theme {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.75rem -0.5rem -0.75rem;
+  padding: 0.75rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.theme:hover {
+  color: var(--red);
+}
+
+.theme circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.theme path {
+  fill: currentColor;
+}
+
+.theme[aria-pressed='true'] path {
+  transform: rotate(180deg);
+  transform-origin: center;
 }
 
 .hero {

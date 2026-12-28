@@ -1,6 +1,6 @@
 # afonsoppereira.github.io
 
-My personal site: projects and career. One HTML page and one stylesheet, without a build step, served by GitHub Pages at https://afonsoppereira.github.io.
+My personal site: projects and career. One HTML page, one stylesheet and a small script for the theme, without a build step, served by GitHub Pages at https://afonsoppereira.github.io.
 
 To see it locally, run `python3 -m http.server 4173` and open http://localhost:4173.
 
