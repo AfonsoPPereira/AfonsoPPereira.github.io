@@ -137,7 +137,7 @@ nav {
   gap: 0.4rem;
 }
 
-.tools [aria-current] {
+.tools [aria-current='true'] {
   font-weight: 700;
   text-decoration: underline 2px var(--red);
 }

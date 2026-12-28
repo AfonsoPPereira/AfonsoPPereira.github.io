@@ -1,15 +1,19 @@
 # afonsoppereira.github.io
 
-My personal site: projects and career. One HTML page per language, one stylesheet and two small scripts, without a build step, served by GitHub Pages at https://afonsoppereira.github.io.
+My personal site: projects and career, in English at https://afonsoppereira.github.io and in Portuguese at https://afonsoppereira.github.io/pt/.
 
-To see it locally, run `python3 -m http.server 4173` and open http://localhost:4173.
+To see it locally, run `npm install` once and then `npm start`, and open http://localhost:4173. Run `npm run build` after a change to see it. `npm run lint` checks the scripts.
 
-To check the scripts, run `npm install` once and then `npm run lint`. The site itself has no dependencies.
+| To change | Edit |
+|---|---|
+| A text | `texts.yml`, with both languages side by side |
+| The structure, links and names that are the same in both languages | `page.html` |
+| The look, the scripts, images and the CV | `public` |
 
-The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](assets/archivo-LICENSE.txt).
+`build.js` writes one page per language to `dist`. It fails if a text is missing in one language, is not used, or does not exist. When a change reaches `main`, GitHub Actions builds the site and publishes it on GitHub Pages.
 
-`cv.pdf` is the public copy of my CV, without my phone number. Replace the file to update it: the link stays the same.
+The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](public/assets/archivo-LICENSE.txt).
 
-`index.html` is in English and `pt/index.html` in Portuguese. They have the same structure: change them together.
+`public/cv.pdf` is the public copy of my CV, without my phone number. Replace the file to update it: the link stays the same.
 
-The terminal under the introduction (`ask.js`) matches words and answers with the text of the page, so changes to projects and career need no work there. It takes its language from the `lang` of the page. The skills are a copy of those in the CV: update them together.
+The terminal under the introduction (`public/ask.js`) matches words and answers with the text of the page, so changes to projects and career need no work there. Its own sentences are in that file, in both languages. The skills are a copy of those in the CV: update them together.
