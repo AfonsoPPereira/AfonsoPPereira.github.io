@@ -1,4 +1,5 @@
 // Writes the site to dist: the files in public, and page.html once per language with the texts from texts.yml.
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
@@ -12,6 +13,11 @@ const flatten = (node, path = []) =>
 
 const template = readFileSync('page.html', 'utf8');
 const texts = new Map(flatten(parse(readFileSync('texts.yml', 'utf8'))));
+
+// Sites such as LinkedIn keep the image they saw first at an address, so a new image needs a new address.
+const shareVersion = createHash('sha256').update(readFileSync('public/assets/share.png')).digest('hex').slice(0, 8);
+texts.set('share.version', Object.fromEntries(LANGUAGES.map((language) => [language, shareVersion])));
+
 const used = new Set([...template.matchAll(/{{(.*?)}}/g)].map(([, key]) => key));
 
 const problems = [
