@@ -20,6 +20,7 @@
     <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <script src="/theme.js"></script>
+    <script src="/demo.js" type="module"></script>
     <script src="/ask.js" type="module"></script>
   </head>
   <body>
@@ -45,14 +46,25 @@
     <main>
       <section class="hero">
         <h1>{{hero.title}}</h1>
-        <p>
-          {{hero.intro}}
-        </p>
-        <p class="links">
-          <a href="https://github.com/AfonsoPPereira">GitHub</a>
-          <a href="https://www.linkedin.com/in/joao-afonso-pina-pereira/">LinkedIn</a>
-          <a href="/cv.pdf">{{hero.cv}}</a>
-        </p>
+        <div class="lead">
+          <p>
+            {{hero.intro}}
+          </p>
+          <p class="links">
+            <a href="https://github.com/AfonsoPPereira">GitHub</a>
+            <a href="https://www.linkedin.com/in/joao-afonso-pina-pereira/">LinkedIn</a>
+            <a href="/cv.pdf">{{hero.cv}}</a>
+          </p>
+        </div>
+        <figure class="demo" data-state="match">
+          <div class="flow">
+            <p>{{demo.accepted}} <strong class="accepted">{{demo.total}}</strong></p>
+            <div class="wire" aria-hidden="true"></div>
+            <p class="book">{{demo.booked}} <strong class="booked">{{demo.total}}</strong></p>
+          </div>
+          <p class="status" data-on="{{demo.on}}" data-off="{{demo.off}}" data-back="{{demo.back}}" data-match="{{demo.match}}">{{demo.match}}</p>
+          <button type="button" hidden>{{demo.button}}</button>
+        </figure>
       </section>
 
       <section id="ask" hidden>
@@ -77,8 +89,8 @@
         <p class="intro">{{projects.intro}}</p>
 
         <article>
+          <h3>Payment Trail</h3>
           <div>
-            <h3>Payment Trail</h3>
             <p class="question">{{projects.payment_trail.question}}</p>
             <p>
               {{projects.payment_trail.what}}
@@ -95,14 +107,15 @@
               <g class="node"><circle cx="30" cy="80" r="8" /><circle cx="156" cy="80" r="8" /><circle cx="211" cy="80" r="8" /><circle cx="330" cy="80" r="8" /></g>
               <g class="label"><text x="22" y="54">{{projects.payment_trail.saved}}</text><text x="156" y="54" text-anchor="middle">{{projects.payment_trail.published}}</text><text x="211" y="118" text-anchor="middle">{{projects.payment_trail.decided}}</text><text x="338" y="54" text-anchor="end">{{projects.payment_trail.finished}}</text></g>
               <g class="value"><text x="22" y="34">0 ms</text><text x="156" y="34" text-anchor="middle">92 ms</text><text x="211" y="138" text-anchor="middle">132 ms</text><text x="338" y="34" text-anchor="end">219 ms</text></g>
+              <circle class="mark trail" cx="330" cy="80" r="10" />
             </svg>
             <figcaption>{{projects.payment_trail.caption}}</figcaption>
           </figure>
         </article>
 
         <article>
+          <h3>Split Offline</h3>
           <div>
-            <h3>Split Offline</h3>
             <p class="question">{{projects.split_offline.question}}</p>
             <p>
               {{projects.split_offline.what}}
@@ -123,7 +136,8 @@
               <path class="line away" d="M70 45H200M70 125H200" />
               <path class="line" d="M200 45C240 45 232 85 270 85H338M200 125C240 125 232 85 270 85" />
               <g class="node"><circle cx="110" cy="45" r="8" /><circle cx="165" cy="45" r="8" /><circle cx="135" cy="125" r="8" /></g>
-              <circle class="mark" cx="300" cy="85" r="10" />
+              <circle class="mark ana" cx="300" cy="85" r="10" />
+              <circle class="mark rui" cx="300" cy="85" r="10" />
               <g class="label"><text x="22" y="24">{{projects.split_offline.ana}}</text><text x="22" y="156">{{projects.split_offline.rui}}</text><text x="338" y="62" text-anchor="end">{{projects.split_offline.balance}}</text></g>
             </svg>
             <figcaption>{{projects.split_offline.caption}}</figcaption>
@@ -131,8 +145,8 @@
         </article>
 
         <article>
+          <h3>Invest Watch</h3>
           <div>
-            <h3>Invest Watch</h3>
             <p class="question">{{projects.invest_watch.question}}</p>
             <p>
               {{projects.invest_watch.what}}

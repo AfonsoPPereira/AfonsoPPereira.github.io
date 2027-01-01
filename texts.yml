@@ -26,6 +26,33 @@ hero:
     en: CV (PDF)
     pt: CV (PDF, em inglês)
 
+# The demonstration under the introduction. The total is the sum of the amounts in public/demo.js.
+demo:
+  accepted:
+    en: Payments accepted
+    pt: Pagamentos aceites
+  booked:
+    en: Booked in the ledger
+    pt: Registados no livro-razão
+  total:
+    en: €1,240
+    pt: 1240 €
+  on:
+    en: Payments arrive and are booked.
+    pt: Os pagamentos chegam e são registados.
+  off:
+    en: The ledger is off. Payments wait in line.
+    pt: O livro-razão está desligado. Os pagamentos esperam na fila.
+  back:
+    en: The ledger is back and works through the line.
+    pt: O livro-razão voltou e está a tratar da fila.
+  match:
+    en: Both sides match. Nothing was lost.
+    pt: Os dois lados batem certo. Nada se perdeu.
+  button:
+    en: Make the ledger fail
+    pt: Fazer falhar o livro-razão
+
 nav:
   skip:
     en: Skip to projects

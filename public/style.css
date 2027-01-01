@@ -48,6 +48,7 @@ a {
 
 a:hover {
   color: var(--red);
+  text-underline-offset: 0.4em;
 }
 
 :focus-visible {
@@ -75,8 +76,8 @@ h3 {
 }
 
 h1 {
-  max-width: 18ch;
-  font-size: clamp(2.6rem, 9vw, 5.75rem);
+  max-width: 22ch;
+  font-size: clamp(2.8rem, 10.5vw, 7.25rem);
   font-weight: 750;
   font-stretch: 78%;
   line-height: 0.98;
@@ -92,6 +93,14 @@ h2 {
 h3 {
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+article h3 {
+  grid-column: 1 / -1;
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 750;
+  font-stretch: 78%;
+  line-height: 0.95;
 }
 
 .top {
@@ -178,13 +187,138 @@ nav {
 }
 
 .hero {
-  padding: clamp(3rem, 10vw, 7rem) 0 clamp(4rem, 10vw, 7rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(4rem, 9vw, 6.5rem);
 }
 
 .hero p {
   max-width: 34rem;
   margin-top: 1.75rem;
   font-size: 1.2rem;
+}
+
+.lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0 3rem;
+}
+
+h1 span {
+  display: inline-block;
+  transform-origin: 0 85%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.2s;
+}
+
+.hero:has([data-state='off']) h1 span {
+  color: var(--red);
+  transform: rotate(8deg);
+}
+
+/* The demonstration, across the whole window. --at is the position of a payment, in percent of the wire. */
+.demo {
+  --band: var(--ink);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0;
+  color: var(--page);
+  background: var(--band);
+  border-radius: 0;
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+
+.demo[data-state='off'] {
+  --band: var(--red);
+}
+
+.demo p {
+  max-width: none;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem clamp(1rem, 3vw, 2rem);
+}
+
+.flow strong {
+  display: block;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  font-weight: 750;
+  font-stretch: 78%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.flow .book {
+  min-width: clamp(11.5rem, 24vw, 17rem);
+  padding-left: clamp(1rem, 3vw, 2rem);
+  border-left: 4px solid;
+}
+
+[data-state='off'] .book {
+  border-left-style: dashed;
+}
+
+.wire {
+  position: relative;
+  height: 1.75rem;
+  container-type: inline-size;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+.wire span {
+  --at: 0;
+  position: absolute;
+  top: 0.125rem;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  border-radius: 50%;
+  transform: translateX(calc(var(--at) * 1cqw));
+  transition: transform 0.35s ease-out, opacity 0.3s;
+}
+
+.wire .done {
+  --at: 100 !important;
+  opacity: 0;
+}
+
+.demo .status {
+  min-height: 4.8em;
+  margin-top: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.demo button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--page);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.demo button:hover {
+  color: var(--red);
+}
+
+.demo button:focus-visible {
+  outline-color: currentColor;
+}
+
+.demo [aria-disabled] {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .links {
@@ -309,7 +443,7 @@ article {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: center;
   gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
-  padding: 2.5rem 0;
+  padding: clamp(3rem, 8vw, 6rem) 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -358,6 +492,13 @@ svg {
 
 figcaption {
   margin-top: 0.75rem;
+}
+
+/* Dark in both themes, like the terminal. */
+article figure {
+  color-scheme: dark;
+  padding: clamp(0.75rem, 4vw, 2.5rem);
+  border-radius: 1rem;
 }
 
 .line,
@@ -442,7 +583,58 @@ svg text {
   font-size: 1.2rem;
 }
 
+@media (min-width: 52rem) {
+  article {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  article:nth-of-type(even) {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  article:nth-of-type(even) figure {
+    order: -1;
+  }
+
+  article:nth-of-type(even) h3 {
+    order: -2;
+    text-align: right;
+  }
+}
+
+@media (min-width: 40.01rem) {
+  :root {
+    scroll-padding-top: 5rem;
+  }
+
+  .top {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: var(--page);
+    box-shadow: 0 0 0 100vmax var(--page);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .demo .status {
+    min-height: 0;
+  }
+}
+
 @media (max-width: 40rem) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .flow .book {
+    padding: 0.75rem 0 0;
+    border-width: 4px 0 0;
+  }
+
+  [data-state='off'] .book {
+    border-style: dashed;
+  }
+
   .top {
     column-gap: 1rem;
   }
@@ -464,5 +656,160 @@ svg text {
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+
+  .wire span,
+  h1 span {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Changing the language fades from one page to the other. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .changing-theme::view-transition-old(root),
+  .changing-theme::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  a {
+    transition: text-underline-offset 0.15s;
+  }
+
+  h1 {
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* These follow the scroll. Browsers without support show the final state. */
+  @supports (animation-timeline: view()) {
+    h2 {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    article h3 {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    article svg {
+      view-timeline: --chart;
+    }
+
+    article :is(svg, .range, .mark) {
+      animation: reveal linear both;
+      animation-timeline: --chart;
+      animation-range: entry 50% cover 55%;
+    }
+
+    .ana {
+      --side: -1;
+    }
+
+    .rui {
+      --side: 1;
+    }
+
+    article .trail {
+      animation-name: travel;
+    }
+
+    article :is(.ana, .rui) {
+      animation-name: meet;
+    }
+
+    article .range {
+      transform-origin: 134px 0;
+      animation-name: stretch;
+    }
+
+    .ledger li {
+      position: relative;
+    }
+
+    .ledger li::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--ink);
+      transform-origin: left;
+      animation: stretch linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+@keyframes widen {
+  from {
+    font-stretch: 62%;
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(0 -1rem 100%);
+    transform: translateY(35%);
+  }
+
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+
+/* The chart appears just ahead of the payment that travels through it. */
+@keyframes reveal {
+  from {
+    clip-path: inset(0 88% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes stretch {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes travel {
+  from {
+    transform: translateX(-300px);
+  }
+}
+
+/* Two changes follow the curves of the chart until they join. */
+@keyframes meet {
+  0% {
+    transform: translate(-278px, calc(var(--side) * 40px));
+  }
+
+  64% {
+    transform: translate(-100px, calc(var(--side) * 40px));
+  }
+
+  72% {
+    transform: translate(-77.5px, calc(var(--side) * 33.75px));
+  }
+
+  77% {
+    transform: translate(-64.5px, calc(var(--side) * 20px));
+  }
+
+  82% {
+    transform: translate(-51.3px, calc(var(--side) * 6.25px));
+  }
+
+  89% {
+    transform: translate(-30px, 0);
   }
 }
