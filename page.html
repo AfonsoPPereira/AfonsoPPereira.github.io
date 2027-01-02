@@ -10,6 +10,27 @@
     <link rel="alternate" hreflang="en" href="https://afonsoppereira.github.io/">
     <link rel="alternate" hreflang="pt" href="https://afonsoppereira.github.io/pt/">
     <link rel="alternate" hreflang="x-default" href="https://afonsoppereira.github.io/">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://afonsoppereira.github.io{{page.path}}",
+        "inLanguage": "{{page.lang}}",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://afonsoppereira.github.io/#person",
+          "name": "Afonso Pereira",
+          "url": "https://afonsoppereira.github.io/",
+          "jobTitle": "{{page.job}}",
+          "description": "{{page.description}}",
+          "worksFor": { "@type": "Organization", "name": "iCapital" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Instituto Superior Técnico" },
+          "address": { "@type": "PostalAddress", "addressLocality": "{{page.city}}", "addressCountry": "PT" },
+          "knowsAbout": ["Ruby on Rails", "React", "TypeScript", "Node.js", "Kafka", "PostgreSQL", "AWS", "Distributed Systems"],
+          "sameAs": ["https://github.com/AfonsoPPereira", "https://www.linkedin.com/in/afonso-pina-pereira/"]
+        }
+      }
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://afonsoppereira.github.io{{page.path}}">
     <meta property="og:title" content="{{page.title}}">
@@ -214,6 +235,36 @@
             </div>
           </li>
         </ol>
+      </section>
+
+      <section id="skills">
+        <h2>{{sections.skills}}</h2>
+        <ul class="ledger">
+          <li>
+            <p class="when">Frontend</p>
+            <p>TypeScript, JavaScript, React, Next.js, Vue.js, Nuxt, Quasar, Tailwind CSS, Vuetify, Bootstrap</p>
+          </li>
+          <li>
+            <p class="when">Backend</p>
+            <p>Ruby on Rails, Node.js, Express.js, Feathers, PHP, Laravel, Python, Django, Flask, GraphQL</p>
+          </li>
+          <li>
+            <p class="when">{{skills.architecture}}</p>
+            <p>Kafka, Domain-Driven Design, Distributed Systems</p>
+          </li>
+          <li>
+            <p class="when">{{skills.data}}</p>
+            <p>PostgreSQL, MySQL, Redis, MongoDB</p>
+          </li>
+          <li>
+            <p class="when">{{skills.operations}}</p>
+            <p>AWS, Docker, Kubernetes, CI/CD, Nginx, Linux</p>
+          </li>
+          <li>
+            <p class="when">{{skills.testing}}</p>
+            <p>RSpec, Jest, Vitest, Playwright</p>
+          </li>
+        </ul>
       </section>
 
       <section id="contact">

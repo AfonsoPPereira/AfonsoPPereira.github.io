@@ -14,6 +14,13 @@ page:
   description:
     en: Full-stack engineer working on fintech platforms with Ruby on Rails, React, TypeScript and Kafka. Projects and career.
     pt: Desenvolvimento full-stack de plataformas fintech com Ruby on Rails, React, TypeScript e Kafka. Projetos e percurso.
+  # For search engines, in the structured data.
+  job:
+    en: Senior software engineer
+    pt: Engenheiro de software sénior
+  city:
+    en: Lisbon
+    pt: Lisboa
 
 hero:
   title:
@@ -74,6 +81,9 @@ sections:
   career:
     en: Career
     pt: Percurso
+  skills:
+    en: Skills
+    pt: Competências
   contact:
     en: Contact
     pt: Contacto
@@ -254,6 +264,20 @@ career:
     what:
       en: Major in Computers.
       pt: Especialização em Computadores.
+
+skills:
+  architecture:
+    en: Architecture
+    pt: Arquitetura
+  data:
+    en: Data
+    pt: Dados
+  operations:
+    en: Operations
+    pt: Operações
+  testing:
+    en: Testing
+    pt: Testes
 
 contact:
   email:

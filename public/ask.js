@@ -1,5 +1,5 @@
 // Answers questions without a server: it matches words and replies with text that is already on the page.
-// Only what the page does not say, mostly the skills from the CV, is written here, in the language of the page.
+// Only what the page does not say is written here, in the language of the page.
 const TEXT = {
   en: {
     help: [
@@ -7,7 +7,6 @@ const TEXT = {
       'about, projects, career, skills, education, contact, clear',
       'You can also name a project, a company or a technology.',
     ],
-    areas: ['Frontend', 'Backend', 'Architecture', 'Data', 'Operations', 'Testing'],
     ai: 'I use Claude Code and GitHub Copilot as assistants in my daily work.',
     place: 'I live in Lisbon, Portugal.',
     more: 'Name one to read more.',
@@ -21,7 +20,6 @@ const TEXT = {
       'sobre, projetos, percurso, competências, formação, contacto, limpar',
       'Também podes escrever o nome de um projeto, de uma empresa ou de uma tecnologia.',
     ],
-    areas: ['Frontend', 'Backend', 'Arquitetura', 'Dados', 'Operações', 'Testes'],
     ai: 'Uso o Claude Code e o GitHub Copilot como assistentes no trabalho do dia a dia.',
     place: 'Vivo em Lisboa, Portugal.',
     more: 'Escreve o nome de um para saberes mais.',
@@ -30,16 +28,6 @@ const TEXT = {
     unknown: 'Não tenho resposta para isso aqui. Escreve ajuda para veres o que podes perguntar, ou envia-me um email.',
   },
 }[document.documentElement.lang.slice(0, 2)];
-
-// In the order of TEXT.areas.
-const SKILLS = [
-  ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'Nuxt', 'Quasar', 'Tailwind CSS', 'Vuetify', 'Bootstrap'],
-  ['Ruby on Rails', 'Node.js', 'Express.js', 'Feathers', 'PHP', 'Laravel', 'Python', 'Django', 'Flask', 'GraphQL'],
-  ['Kafka', 'Domain-Driven Design', 'Distributed Systems'],
-  ['PostgreSQL', 'MySQL', 'Redis', 'MongoDB'],
-  ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Nginx', 'Linux'],
-  ['RSpec', 'Jest', 'Vitest', 'Playwright'],
-];
 
 const ALIASES = {
   rails: 'ruby on rails',
@@ -77,14 +65,15 @@ const entry = (element) => ({
 const also = document.querySelector('.also');
 const projects = [...document.querySelectorAll('#projects article'), also].map(entry);
 projects.at(-1).lines = [clean(also).replace(/^[^:]+: /, '')];
-const jobs = [...document.querySelectorAll('.ledger li')].map(entry);
+const jobs = [...document.querySelectorAll('#career li')].map(entry);
 const school = jobs.at(-1);
+const skills = [...document.querySelectorAll('#skills li')].map((row) => [...row.children].map(clean));
+const skillNames = skills.flatMap(([, names]) => names.split(', '));
 const [contact, spoken] = document.querySelectorAll('#contact p');
 const [email, linkedin] = contact.querySelectorAll('a');
 const [github, , cv] = document.querySelectorAll('.hero .links a');
 
 const detail = ({ lines, links }) => [...lines, ...links];
-const skills = () => SKILLS.map((names, area) => `${TEXT.areas[area]}: ${names.join(', ')}`);
 
 // The first match wins, so the more specific topics come first. Both pages understand both languages.
 const TOPICS = [
@@ -92,7 +81,7 @@ const TOPICS = [
   [/\b(speak|spoken|english|portuguese|fala|falas|idiomas?|ingles|portugues)\b/, () => [clean(spoken)]],
   [/\b(ai|ia|llm|copilot|claude)\b/, () => [TEXT.ai]],
   [/\b(education|study|studied|degree|university|school|msc|estudaste|estudou|curso|universidade|formacao)\b/, () => detail(school)],
-  [/\b(skills?|stack|tech|technolog\w+|tools|programming|tecnologias?|competencias?|linguagens)\b/, skills],
+  [/\b(skills?|stack|tech|technolog\w+|tools|programming|tecnologias?|competencias?|linguagens)\b/, () => skills.map((row) => row.join(': '))],
   [/\b(projects?|portfolio|built|build|projetos?)\b/, () => [...projects.map(({ name, lines }) => (lines[1] ? `${name}: ${lines[1]}` : lines[0])), TEXT.more]],
   [/\b(contact|email|mail|linkedin|github|cv|resume|hire|hiring|available|salary|contacto|contactar|curriculo|contratar|disponivel|salario)\b/, () => [clean(contact), email, linkedin, github, cv]],
   [/\b(where|onde)\b.*\b(live|based|located|from|vive|vives|mora|moras|es)\b|\b(location|lisbon|lisboa)\b/, () => [TEXT.place]],
@@ -107,7 +96,7 @@ const answer = (question) => {
   const named = [...projects, ...jobs].filter(({ name }) => mentions(asked, name));
   if (named.length) return named.flatMap(detail);
 
-  const known = SKILLS.flat().filter((skill) => mentions(asked, skill));
+  const known = skillNames.filter((skill) => mentions(asked, skill));
   if (known.length) {
     return known.map((skill) => {
       const places = [...projects, ...jobs].filter(({ text }) => mentions(text, skill)).map(({ name }) => name);
