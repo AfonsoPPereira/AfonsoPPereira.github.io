@@ -19,3 +19,5 @@ The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL O
 The terminal under the introduction (`public/ask.js`) matches words and answers with the text of the page, so changes to projects and career need no work there. Its own sentences are in that file, in both languages. The skills are a copy of those in the CV: update them together.
 
 The demonstration in the introduction is `public/demo.js`. The animations that follow the scroll are only CSS, at the end of `public/style.css`. Everything stays still for people who ask their system for less motion, and the demonstration only runs when they press its button.
+
+[GoatCounter](https://www.goatcounter.com) counts visits and clicks on the links that have `data-goatcounter-click` in `page.html`, without cookies. Visits on localhost are not counted. To see which place a visit came from, share the address with a name for it, such as `https://afonsoppereira.github.io/?ref=linkedin`. To leave your own visits out, open the site once with `#toggle-goatcounter` at the end of the address, in each browser.
