@@ -20,7 +20,7 @@ The terminal under the introduction (`public/ask.js`) matches words and answers 
 
 The skills in `page.html` are a copy of those in the CV: update them together. The terminal reads them from the page.
 
-For search engines, `page.html` describes me in structured data and `public/sitemap.xml` lists the two pages. Update them when the job, the links or the pages change.
+For search engines, `page.html` describes me in structured data and `public/sitemap.xml` lists the two pages. Update them when the job, the links or the pages change. Keep `public/googlea962a3707fab34be.html`: it proves to Google Search Console that the site is mine.
 
 The demonstration in the introduction is `public/demo.js`. The animations that follow the scroll are only CSS, at the end of `public/style.css`. Everything stays still for people who ask their system for less motion, and the demonstration only runs when they press its button.
 
