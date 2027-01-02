@@ -16,6 +16,10 @@ The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL O
 
 `public/cv.pdf` is the public copy of my CV, without my phone number. Replace the file to update it: the link stays the same.
 
-The terminal under the introduction (`public/ask.js`) matches words and answers with the text of the page, so changes to projects and career need no work there. Its own sentences are in that file, in both languages. The skills are a copy of those in the CV: update them together.
+The terminal under the introduction (`public/ask.js`) matches words and answers with the text of the page, so changes to projects and career need no work there. Its own sentences are in that file, in both languages.
+
+The skills in `page.html` are a copy of those in the CV: update them together. The terminal reads them from the page.
+
+For search engines, `page.html` describes me in structured data and `public/sitemap.xml` lists the two pages. Update them when the job, the links or the pages change.
 
 The demonstration in the introduction is `public/demo.js`. The animations that follow the scroll are only CSS, at the end of `public/style.css`. Everything stays still for people who ask their system for less motion, and the demonstration only runs when they press its button.
